@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.gradle/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Mobile (Expo)
+apps/mobile/.expo/
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.keystore
+
+# Backend (Spring Boot)
+apps/api/bin/
+apps/api/out/
+apps/api/*.jar
+
+# Test
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+
+# Misc
+*.bak
+*.tmp

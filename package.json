@@ -1,0 +1,23 @@
+{
+  "name": "gastos-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "mobile": "pnpm --filter mobile",
+    "mobile:start": "pnpm --filter mobile start",
+    "mobile:ios": "pnpm --filter mobile ios",
+    "mobile:android": "pnpm --filter mobile android",
+    "web": "pnpm --filter @gasty/web",
+    "web:dev": "pnpm --filter @gasty/web dev",
+    "web:build": "pnpm --filter @gasty/web build",
+    "web:start": "pnpm --filter @gasty/web start",
+    "api:dev": "cd apps/api && ./gradlew bootRun",
+    "api:build": "cd apps/api && ./gradlew build",
+    "api:test": "cd apps/api && ./gradlew test",
+    "dev": "pnpm run --parallel mobile:start web:dev"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
