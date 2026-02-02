@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252;
+    --foreground: 15 23 42;
+    --toast-bg: #ffffff;
+    --toast-color: #171717;
+    --toast-border: #e5e5e5;
+  }
+
+  .dark {
+    --background: 2 6 23;
+    --foreground: 248 250 252;
+    --toast-bg: #171717;
+    --toast-color: #fafafa;
+    --toast-border: #262626;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-900 antialiased;
+    @apply dark:bg-neutral-950 dark:text-neutral-50;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 dark:bg-neutral-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400 dark:bg-neutral-600;
+  }
+}
+
+@layer components {
+  /* Glass Card */
+  .glass-card {
+    @apply bg-glass-light dark:bg-glass-dark;
+    @apply backdrop-blur-glass;
+    @apply border border-glass-border dark:border-glass-border-dark;
+    @apply rounded-2xl;
+    @apply shadow-glass;
+    @apply transition-all duration-200;
+  }
+
+  .glass-card:hover {
+    @apply bg-glass-light-hover dark:bg-glass-dark-hover;
+    @apply shadow-glass-lg;
+  }
+
+  /* Stat Cards with Gradients */
+  .stat-card-balance {
+    @apply bg-gradient-hero-vibrant;
+    @apply text-white rounded-2xl;
+    @apply shadow-balance;
+  }
+
+  .stat-card-income {
+    @apply bg-gradient-income;
+    @apply text-white rounded-xl;
+    @apply shadow-income;
+  }
+
+  .stat-card-expense {
+    @apply bg-gradient-expense;
+    @apply text-white rounded-xl;
+    @apply shadow-expense;
+  }
+
+  /* Premium Badge */
+  .premium-badge {
+    @apply bg-gradient-premium;
+    @apply text-neutral-900 font-semibold;
+    @apply px-3 py-1 rounded-full;
+    @apply shadow-premium;
+    @apply text-sm;
+  }
+
+  /* Interactive elements */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 active:bg-primary-800;
+    @apply text-white font-medium;
+    @apply px-4 py-2 rounded-xl;
+    @apply transition-all duration-200;
+    @apply shadow-glass-sm hover:shadow-glass;
+  }
+
+  .btn-glass {
+    @apply glass-card;
+    @apply px-4 py-2;
+    @apply font-medium;
+    @apply hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Mesh Background */
+  .bg-mesh {
+    @apply bg-mesh-light dark:bg-mesh-dark;
+    @apply bg-neutral-50 dark:bg-neutral-950;
+  }
+
+  /* Sidebar link */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl;
+    @apply text-neutral-600 dark:text-neutral-400;
+    @apply hover:bg-neutral-100 dark:hover:bg-neutral-800;
+    @apply hover:text-neutral-900 dark:hover:text-neutral-100;
+    @apply transition-all duration-200;
+  }
+
+  .sidebar-link.active {
+    @apply bg-neutral-100 dark:bg-neutral-800;
+    @apply text-neutral-900 dark:text-neutral-100;
+    @apply font-medium;
+  }
+
+  /* Number formatting */
+  .money-positive {
+    @apply text-success-600 dark:text-success-400;
+  }
+
+  .money-negative {
+    @apply text-danger-600 dark:text-danger-400;
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    @apply bg-gradient-hero-vibrant;
+  }
+
+  /* Animation utilities */
+  .animate-in {
+    @apply animate-fade-in;
+  }
+
+  .slide-up {
+    @apply animate-slide-up;
+  }
+
+  /* Number tabular */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
