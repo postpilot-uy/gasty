@@ -1,0 +1,17 @@
+# Build outputs
+build
+.gradle
+bin
+out
+
+# IDE
+.idea
+*.iml
+.vscode
+
+# Logs
+*.log
+
+# Local environment
+.env
+.env.local

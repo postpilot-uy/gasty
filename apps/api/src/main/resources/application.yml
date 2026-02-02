@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: gastos-api
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/gastos}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+server:
+  port: ${PORT:8080}
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:dGhpcyBpcyBhIHNlY3VyZSBzZWNyZXQga2V5IGZvciBnYXN0eSBhcHAgand0IHNpZ25pbmc=}
+  access-token-expiration: 900000      # 15 minutes
+  refresh-token-expiration: 604800000  # 7 days
+
+# CORS Configuration
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:8081,http://localhost:19006,exp://localhost:8081}
+
+# Logging
+logging:
+  level:
+    com.gastos: DEBUG
+    org.springframework.security: INFO
+
+# Swagger/OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+# Exchange Rate API Configuration
+exchange-rate:
+  api-key: ${EXCHANGE_RATE_API_KEY:}
+  base-url: https://v6.exchangerate-api.com/v6
+  enabled: ${EXCHANGE_RATE_ENABLED:true}
+
+# PayPal Configuration
+paypal:
+  client-id: ${PAYPAL_CLIENT_ID:}
+  client-secret: ${PAYPAL_CLIENT_SECRET:}
+  mode: ${PAYPAL_MODE:sandbox}  # sandbox or live
+  webhook-id: ${PAYPAL_WEBHOOK_ID:}
+  return-url: ${PAYPAL_RETURN_URL:gastos://subscription/success}
+  cancel-url: ${PAYPAL_CANCEL_URL:gastos://subscription/cancel}
+  # Plan IDs (created in PayPal dashboard)
+  plans:
+    premium-monthly: ${PAYPAL_PLAN_PREMIUM_MONTHLY:}
+    premium-annual: ${PAYPAL_PLAN_PREMIUM_ANNUAL:}
+    pro-monthly: ${PAYPAL_PLAN_PRO_MONTHLY:}
+    pro-annual: ${PAYPAL_PLAN_PRO_ANNUAL:}

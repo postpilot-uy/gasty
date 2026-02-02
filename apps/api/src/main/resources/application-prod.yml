@@ -1,0 +1,33 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Never auto-modify schema in production
+    show-sql: false
+
+# Logging - reduced verbosity for production
+logging:
+  level:
+    root: WARN
+    com.gastos: INFO
+    org.springframework.security: WARN
+
+# Disable Swagger in production
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+# PayPal - ensure live mode
+paypal:
+  mode: live
+
+# Actuator - expose health endpoint for container orchestration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
