@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 const navigation = [
-  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
+  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Transactions', href: '/transactions', icon: Receipt },
   { name: 'Recurring', href: '/recurring', icon: Repeat },
   { name: 'Categories', href: '/categories', icon: FolderOpen },

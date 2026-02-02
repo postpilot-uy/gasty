@@ -5,7 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useAuthStore } from '@/lib/stores/auth';
 import { Loader2 } from 'lucide-react';
 
-const publicPaths = ['/login', '/register'];
+const publicPaths = ['/', '/login', '/register'];
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -22,8 +22,8 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
 
       if (!isAuthenticated && !isPublicPath) {
         router.push('/login');
-      } else if (isAuthenticated && isPublicPath) {
-        router.push('/');
+      } else if (isAuthenticated && (pathname === '/login' || pathname === '/register')) {
+        router.push('/dashboard');
       }
     }
   }, [isAuthenticated, isLoading, pathname, router]);
