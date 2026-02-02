@@ -1,0 +1,40 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Build outputs
+.next
+**/.next
+apps/api/build
+apps/mobile/.expo
+
+# Development files
+*.log
+.env*.local
+.DS_Store
+
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Test
+coverage
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+playwright-report
+test-results
+
+# Documentation
+*.md
+!README.md
+
+# Mobile (not needed for web/api Docker)
+apps/mobile
